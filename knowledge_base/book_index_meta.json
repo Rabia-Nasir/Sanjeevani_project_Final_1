@@ -1,0 +1,115 @@
+{
+  "built_at_utc": "2026-12-22T19:14:21.157457+00:00",
+  "embedding_model": "local:bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "chunker": "heading_paragraph_aware_v2",
+  "ocr_enabled": true,
+  "total_ocr_pages": 18,
+  "total_chunks": 683,
+  "total_documents": 8,
+  "program_catalog_entries": 14,
+  "website_pages_indexed": 54,
+  "website_chunks": 121,
+  "target_words": 215,
+  "overlap_words": 40,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "rrf_k": 60,
+  "excluded_files": [
+    "internal files"
+  ],
+  "documents": [
+    {
+      "source_file": "_comparative-outcomes-of-short-term-and-long-term-holistic-support-programs-on-wellbeing-among-cancer-survivors.pdf",
+      "doc_title": "Comparative Outcomes of Short- vs Long-Term Holistic Support",
+      "source_type": "pdf",
+      "total_pages": 3,
+      "indexed_pages": 3,
+      "ocr_pages": 1,
+      "skipped_low_text_pages": 0,
+      "chars": 2474,
+      "chunks": 2
+    },
+    {
+      "source_file": "assessing-the-impact-of-a-two-week-holistic-intervention-srjan-program-on-well-being-and-coping-in-breast-cancer-patients_-preliminary-findings-1.pdf",
+      "doc_title": "Srjan 2-Week Holistic Intervention (Preliminary Findings)",
+      "source_type": "pdf",
+      "total_pages": 2,
+      "indexed_pages": 2,
+      "ocr_pages": 1,
+      "skipped_low_text_pages": 0,
+      "chars": 2550,
+      "chunks": 2
+    },
+    {
+      "source_file": "bloom-vol32-june-2021_0.pdf",
+      "doc_title": "Bloom Vol. 32 (June 2021)",
+      "source_type": "pdf",
+      "total_pages": 4,
+      "indexed_pages": 4,
+      "ocr_pages": 0,
+      "skipped_low_text_pages": 0,
+      "chars": 18054,
+      "chunks": 15
+    },
+    {
+      "source_file": "comprehensive-cancer-care-program-for-cancer-patients-1.pdf",
+      "doc_title": "Comprehensive Cancer Care Program",
+      "source_type": "pdf",
+      "total_pages": 11,
+      "indexed_pages": 11,
+      "ocr_pages": 2,
+      "skipped_low_text_pages": 0,
+      "chars": 12988,
+      "chunks": 10
+    },
+    {
+      "source_file": "Research Report by Monk Prayogshala - Importance of Holistic Wellness_compressed.pdf",
+      "doc_title": "Monk Prayogshala Report: Holistic Wellness",
+      "source_type": "pdf",
+      "total_pages": 151,
+      "indexed_pages": 151,
+      "ocr_pages": 1,
+      "skipped_low_text_pages": 0,
+      "chars": 225434,
+      "chunks": 191
+    },
+    {
+      "source_file": "Research Report by Nirmala Niketan - Importance of Psychosocial Support_compressed.pdf",
+      "doc_title": "Nirmala Niketan Report: Psychosocial Support",
+      "source_type": "pdf",
+      "total_pages": 135,
+      "indexed_pages": 126,
+      "ocr_pages": 3,
+      "skipped_low_text_pages": 9,
+      "chars": 306912,
+      "chunks": 251
+    },
+    {
+      "source_file": "sanjeevani-annual-yearbook-2025 - Copy.pdf",
+      "doc_title": "Sanjeevani Annual Yearbook 2025",
+      "source_type": "pdf",
+      "total_pages": 64,
+      "indexed_pages": 57,
+      "ocr_pages": 9,
+      "skipped_low_text_pages": 7,
+      "chars": 79282,
+      "chunks": 57
+    },
+    {
+      "source_file": "wellbeing-and-distress-among-adolescents-and-young-adults-with-cancer_-preliminary-findings-from-an-ongoing-study-1.pdf",
+      "doc_title": "Wellbeing & Distress in Adolescents & Young Adults with Cancer",
+      "source_type": "pdf",
+      "total_pages": 3,
+      "indexed_pages": 3,
+      "ocr_pages": 1,
+      "skipped_low_text_pages": 0,
+      "chars": 2301,
+      "chunks": 2
+    }
+  ],
+  "chunks_path": "knowledge_base\\book_chunks.jsonl",
+  "vectors_path": "knowledge_base\\book_vectors.npy",
+  "chapter_team_names_in_public_rag": false,
+  "hospital_directory_entries": 20
+}
