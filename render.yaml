@@ -3,7 +3,7 @@ services:
     name: sanjeevani-affective-ai
     env: docker
     dockerfilePath: Dockerfile
-    plan: starter # 2GB RAM recommended for PyTorch + Whisper + RoBERTa. Free tier (512MB) will hit OOM if loading all weights.
+    plan: starter # >= 2GB RAM required for PyTorch + bge-small + MiniLM reranker (512MB free tier will OOM).
     region: oregon
     branch: main
     healthCheckPath: /health
@@ -19,3 +19,11 @@ services:
         value: cpu
       - key: MAX_AUDIO_SIZE_BYTES
         value: "15728640"
+      - key: LLM_ENABLED
+        value: "true"
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GROQ_API_KEY
+        sync: false # Set securely in Render/Railway dashboard — NEVER commit to Git!

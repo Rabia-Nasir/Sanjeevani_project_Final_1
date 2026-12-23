@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-# Sanjeevani AI - 1-Click Platform Launcher for macOS & Linux
+# Sanjeevani AI - Platform Launcher for macOS & Linux (Gradio-Free)
 
 set -e
 
 echo "======================================================================"
-echo "      Sanjeevani AI - Clinical Affective Intelligence Platform"
+echo "      Sanjeevani AI - Text + Audio Multimodal API"
 echo "======================================================================"
 echo ""
 
-# Determine python command
 if command -v python3 &>/dev/null; then
     PY_CMD="python3"
 elif command -v python &>/dev/null; then
@@ -18,26 +17,25 @@ else
     exit 1
 fi
 
-# Optional: activate virtual environment if present
-if [ -d "venv" ]; then
-    echo "[*] Activating virtual environment..."
+if [ -d ".venv" ]; then
+    source .venv/bin/activate
+    PY_CMD="python"
+elif [ -d "venv" ]; then
     source venv/bin/activate
+    PY_CMD="python"
 elif [ -n "$VIRTUAL_ENV" ]; then
     echo "[*] Using active virtual environment: $VIRTUAL_ENV"
 fi
 
-# Check if dependencies are installed
-$PY_CMD -c "import fastapi, uvicorn, gradio, librosa" &>/dev/null || {
+$PY_CMD -c "import fastapi, uvicorn, librosa, torch" &>/dev/null || {
     echo "[1/2] Installing required dependencies..."
     pip install -r requirements.txt
-    echo ""
 }
 
-echo "[2/2] Starting Sanjeevani AI Platform..."
+echo "[2/2] Starting Sanjeevani AI FastAPI Server..."
 echo "  - Patient Portal:  http://localhost:8000/portal"
 echo "  - REST API Docs:   http://localhost:8000/docs"
-echo "  - Evaluation UI:   http://localhost:7860"
 echo ""
 
 export PYTHONIOENCODING=utf-8
-$PY_CMD run_sanjeevani_platform.py
+$PY_CMD scripts/run_api.py

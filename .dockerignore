@@ -12,38 +12,42 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
 env/
 venv/
 ENV/
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
+.egg
 
-# Gradio Cache & Temp Directories
+# Raw datasets & local caches (models fetched at Docker build time)
+data/
+models/
+notebooks/
+tests/
+backend/tests/
+
+# Private drafts & runtime logs
+book/internal files/
+knowledge_base/escalation_queue.json
+knowledge_base/query_analytics.jsonl
+knowledge_base/rag_feedback.jsonl
+knowledge_base/affect_feedback.jsonl
+knowledge_base/counsellor_audit.log
+knowledge_base/counsellor_sent_replies.jsonl
+knowledge_base/session_counselor_plans.jsonl
+knowledge_base/sanjeevani_chapter_teams.json
+
+# Temp & Sensitive Credentials
 .gradio/
 .pytest_cache/
 scratch/
 scratch_audio_test/
 *.tmp
 *.log
-
-# Sensitive Credentials
 .env
 *.pem
 *.key
-
-# Temporary Audio Dumps
 sanjeevani_aud_*
 temp_*

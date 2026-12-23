@@ -44,6 +44,8 @@ class SessionTriageResponse(BaseModel):
     escalation_case_id: Optional[str] = None
     evaluated_turns: List[EvaluatedTurnOutput]
     counselor_plan: str
+    counselor_plan_sources: List[Dict[str, Any]] = Field(default_factory=list)
+    rag_grounded: bool = False
     causal_reasoning_html: str
     processing_time_ms: float
     safety_disclaimer: str
@@ -62,6 +64,16 @@ class EscalationCase(BaseModel):
     status: str
     suggested_reply: str
     counsellor_action: str
+    source: str = "session_checkup"
+    peak_eds: Optional[float] = None
+    primary_emotion: Optional[str] = None
+    intent: Optional[str] = None
+    group_eds_window: List[Dict[str, Any]] = Field(default_factory=list)
+    resolved_reply: Optional[str] = None
+    resolved_by: Optional[str] = None
+    resolved_at: Optional[str] = None
+    delivery_status: Optional[str] = None
+    xai_breakdown: Optional[Dict[str, Any]] = None
 
 class EscalationQueueResponse(BaseModel):
     total_cases: int
@@ -73,12 +85,15 @@ class ResolveCaseRequest(BaseModel):
     case_id: str
     counsellor_name: str = "Authorized Counselor"
     resolution_notes: str = Field(..., min_length=3, description="Counselor clinical notes or direct reply sent")
+    reply_text: Optional[str] = Field(default=None, max_length=3000, description="Edited reply text approved by counselor")
+    delivery_channel: str = Field(default="local_log", description="local_log | mailto")
 
 class ResolveCaseResponse(BaseModel):
     status: str
     case_id: str
     message: str
     resolved_at: str
+    delivery_status: str = "SAVED_LOCAL_NO_SMTP"
 
 class LongitudinalSessionItem(BaseModel):
     day: int

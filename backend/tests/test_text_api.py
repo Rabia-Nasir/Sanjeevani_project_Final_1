@@ -53,7 +53,7 @@ def test_models_inventory():
 
 def test_text_analysis_neutral():
     print("\n[TEST] Testing POST /v1/analyze/text (Neutral non-keyword text)...")
-    payload = {"text": "Mera naam Rahul hai aur main kal subah market ja raha hu."}
+    payload = {"text": "My name is Rahul and I am going to the market tomorrow morning."}
     response = client.post("/v1/analyze/text", json=payload)
     assert response.status_code == 200, f"Expected 200, got {response.status_code}: {response.text}"
     data = response.json()
@@ -64,7 +64,7 @@ def test_text_analysis_neutral():
 
 def test_text_analysis_joy():
     print("\n[TEST] Testing POST /v1/analyze/text (Joyful Celebration)...")
-    payload = {"text": "Mai bohot khush hu! Selected in leadership role and family is celebrating!"}
+    payload = {"text": "I am so happy! Selected in leadership role and family is celebrating!"}
     response = client.post("/v1/analyze/text", json=payload)
     assert response.status_code == 200, f"Expected 200, got {response.status_code}: {response.text}"
     data = response.json()

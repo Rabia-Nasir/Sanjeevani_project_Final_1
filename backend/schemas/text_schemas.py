@@ -11,11 +11,11 @@ class TextAnalysisRequest(BaseModel):
         ...,
         min_length=1,
         max_length=4000,
-        description="Patient consultation transcript or typed query (English, Hindi, Hinglish)"
+        description="Patient consultation transcript or typed English query"
     )
     language: Optional[str] = Field(
-        default="auto",
-        description="Preferred language code ('auto', 'en', 'hi')"
+        default="en",
+        description="Language code ('en')"
     )
     session_id: Optional[str] = Field(
         default=None,
@@ -63,7 +63,8 @@ class TextAnalysisResponse(BaseModel):
     primary_emotion: PrimaryEmotion = Field(..., description="Primary emotional state profile")
     triage: TriageResult = Field(..., description="Clinical triage and escalation assessment")
     clinical_entities: Dict[str, List[str]] = Field(..., description="Extracted clinical concepts by taxonomy")
-    causal_reasoning: CausalReasoning = Field(..., description="Emotion-LLaMA structured reasoning breakdown")
+    causal_reasoning: CausalReasoning = Field(..., description="Structured reasoning breakdown")
+    ml_fusion: Optional[Dict[str, Any]] = Field(default=None, description="Real-time outputs from all loaded trained ML checkpoints")
     processing_time_ms: float = Field(..., description="Inference execution duration in milliseconds")
     warnings: List[str] = Field(default_factory=list, description="Any non-fatal runtime warnings")
     safety_disclaimer: str = Field(..., description="Non-diagnostic research and support disclaimer")

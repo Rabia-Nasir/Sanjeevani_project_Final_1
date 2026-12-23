@@ -1,49 +1,43 @@
-# Multi-stage production container for Sanjeevani AI
-FROM python:3.11-slim as base
+FROM python:3.11-slim
 
-# Set environment variables
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=8000 \
     HOST=0.0.0.0
 
-# Install essential system audio processing libraries (libsndfile & ffmpeg)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libsndfile1 \
     ffmpeg \
     curl \
-    gcc \
-    g++ \
     && rm -rf /var/lib/apt/lists/*
 
-# Set working directory
 WORKDIR /app
 
-# Copy dependency requirements
-COPY requirements.txt /app/requirements.txt
+COPY requirements.txt pyproject.toml /app/
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
-# Install python dependencies
-RUN pip install --upgrade pip && \
-    pip install -r requirements.txt
-
-# Copy application codebase
+COPY src /app/src
 COPY backend /app/backend
-COPY "python code" "/app/python code"
+COPY frontend /app/frontend
 COPY knowledge_base /app/knowledge_base
-COPY "patient portal.html" /app/
-COPY counsellor_dashboard.py /app/
-COPY clinical_soap_generator.py /app/
-COPY sanjeevani_rag_engine.py /app/
-COPY run_sanjeevani_platform.py /app/
+COPY book /app/book
+COPY artifacts /app/artifacts
+COPY artifacts_rag /app/artifacts_rag
+COPY artifacts_stage1 /app/artifacts_stage1
+COPY artifacts_colab /app/artifacts_colab
+COPY configs /app/configs
+COPY scripts /app/scripts
 
-# Expose ports for FastAPI (8000) and Gradio Evaluation UI (7860)
+# Pre-download embedding + reranker models into /app/models/ so container boots fast
+# (models/ is gitignored because bge-small model.safetensors exceeds GitHub's 100 MB limit)
+RUN python -c "from huggingface_hub import snapshot_download; \
+    snapshot_download('BAAI/bge-small-en-v1.5', local_dir='/app/models/bge-small-en-v1.5', ignore_patterns=['*.onnx*','*.bin','openvino/*','flax_*','tf_*']); \
+    snapshot_download('cross-encoder/ms-marco-MiniLM-L-6-v2', local_dir='/app/models/ms-marco-MiniLM-L-6-v2', ignore_patterns=['*.onnx*','*.bin','openvino/*','flax_*','tf_*'])"
+
 EXPOSE 8000
-EXPOSE 7860
 
-# Add Healthcheck against FastAPI endpoint
-HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD curl -f http://localhost:${PORT:-8000}/health || exit 1
 
-# Default launch command: runs unified local development & serving orchestrator
-CMD ["python", "run_sanjeevani_platform.py"]
+CMD ["python", "scripts/run_api.py"]

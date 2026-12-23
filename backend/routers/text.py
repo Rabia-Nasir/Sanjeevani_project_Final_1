@@ -17,8 +17,8 @@ router = APIRouter(prefix="/v1/analyze", tags=["Text Analysis & Triage"])
     status_code=status.HTTP_200_OK,
     summary="Analyze patient text query or dialogue turn",
     description=(
-        "Performs bilingual PANAS-20 lexical projection, clinical entity extraction, "
-        "Section 8 Emotional Distress Score (EDS) triage, and Emotion-LLaMA causal reasoning."
+        "Performs English PANAS-20 lexical/probability projection, clinical keyword extraction, "
+        "and Section 8 Emotional Distress Score (EDS) triage."
     )
 )
 def analyze_text_endpoint(

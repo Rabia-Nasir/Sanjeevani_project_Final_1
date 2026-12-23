@@ -37,10 +37,8 @@ class CrossAttentionSynchrony(BaseModel):
     word_alignments: List[WordAlignment]
 
 class AudioTranscriptionMeta(BaseModel):
-    transcript: str = Field(..., description="Recognized speech text")
-    hinglish: str = Field(..., description="Romanized Hinglish transliteration")
-    english_translation: str = Field(..., description="English translation if spoken in Hindi")
-    detected_language: str
+    transcript: str = Field(..., description="Recognized English speech text")
+    detected_language: str = Field(default="en")
 
 class AudioAnalysisResponse(BaseModel):
     request_id: str
@@ -56,6 +54,7 @@ class AudioAnalysisResponse(BaseModel):
     primary_emotion: Dict[str, Any]
     triage: Dict[str, Any]
     cross_attention: Optional[CrossAttentionSynchrony] = None
+    ml_fusion: Optional[Dict[str, Any]] = Field(default=None, description="Real-time outputs from all loaded trained ML checkpoints")
     clinical_entities: Dict[str, List[str]]
     causal_reasoning: Dict[str, str]
     processing_time_ms: float

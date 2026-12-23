@@ -1,159 +1,119 @@
 """
-Sanjeevani AI - Text Inference Service
-Reuses the proven PANAS-20 lexical projection, clinical NER, and Emotion-LLaMA causal reasoning.
-Guarantees identical mathematical behavior to the Gradio application.
+Sanjeevani AI - Text Inference Service (English-only, Gradio-free).
+Runs ALL loaded local trained ML models side-by-side with rule/PANAS-20 EDS triage.
 """
 
 import os
 import sys
 import time
-from typing import Dict, Any, List
+from typing import List
 
-# Ensure 'python code' directory is available on PYTHONPATH for exact function reuse
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PY_CODE_DIR = os.path.join(BASE_DIR, "python code")
-if PY_CODE_DIR not in sys.path:
-    sys.path.insert(0, PY_CODE_DIR)
+SRC_DIR = os.path.join(BASE_DIR, "src")
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
 
-# Import proven inference functions directly from existing codebase
-try:
-    import Sanjeevani_PANAS20_V2_App as app
-except ImportError as err:
-    raise RuntimeError(f"Failed to load core Sanjeevani ML engine: {err}")
-
+from sanjeevani.features.text_features import extract_clinical_entities
+from sanjeevani.clinical.triage import compute_eds_triage, project_text_to_panas
+from sanjeevani.inference.live_engine import get_live_engine
 from backend.schemas.text_schemas import (
+    CausalReasoning,
+    PrimaryEmotion,
     TextAnalysisRequest,
     TextAnalysisResponse,
-    PrimaryEmotion,
     TriageResult,
-    CausalReasoning
 )
 from backend.core.config import settings
 from backend.core.logging import logger, mask_text_summary
 
+
 class TextInferenceService:
-    def __init__(self):
-        logger.info("Initializing TextInferenceService (reusing validated PANAS-20 and Emotion-LLaMA pipelines)...")
-        self.version = "Sanjeevani-EmotionLLaMA-v2.1"
-        self.device = getattr(app, "device", "cpu")
-        self.has_neural = getattr(app, "text_emotion_pipe", None) is not None
+    def __init__(self) -> None:
+        logger.info("Initializing TextInferenceService (wired to live ML engine)...")
+        self.engine = get_live_engine()
+        self.version = "Sanjeevani-LiveFusion-EN-v3.1"
+        self.device = "cpu"
+        self.has_neural = self.engine.enable_neural
 
     def analyze(self, req: TextAnalysisRequest, request_id: str) -> TextAnalysisResponse:
         t0 = time.perf_counter()
         raw_text = req.text.strip()
-        
+
         logger.info(
             f"Processing text analysis request: {mask_text_summary(raw_text)}",
-            extra={"request_id": request_id}
+            extra={"request_id": request_id},
         )
-        
-        # 1. Devanagari detection and Hinglish transliteration
-        has_devanagari = any('\u0900' <= c <= '\u097f' for c in raw_text)
-        hinglish_text = app.hindi_to_hinglish(raw_text) if has_devanagari else raw_text
-        
-        # 2. Extract clinical entities via domain taxonomy
-        entities = app.extract_clinical_entities_spacy(raw_text)
-        
-        # 3. Project text to 20-scale PANAS ratings
-        text_panas = app.project_text_to_panas(raw_text)
-        if not text_panas:
-            # Fallback for unexpected empty parse
-            text_panas = {
-                "scores": {k: 1.0 for k in app.ALL_PANAS_ITEMS},
-                "pa_sum": 10.0,
-                "na_sum": 10.0,
-                "has_escalation": False,
-                "neural_dist": {}
-            }
-            
-        scores = text_panas["scores"]
-        pa_sum = text_panas["pa_sum"]
-        na_sum = text_panas["na_sum"]
-        
-        # 4. Construct multimodal fusion payload for text-only mode
-        fused_payload = {
-            "mode": "Text-Only (XLM-RoBERTa + Lexical Projections)",
-            "scores": scores,
-            "pa_sum": pa_sum,
-            "na_sum": na_sum,
+
+        entities = extract_clinical_entities(raw_text)
+        ml_out = self.engine.predict_turn(text=raw_text, prosody_vec=None)
+        neural_probs = ml_out.get("raw_text_backbone_probs") or {}
+        text_panas = project_text_to_panas(raw_text, neural_probs=neural_probs)
+
+        triage_data = compute_eds_triage({
+            "scores": text_panas["scores"],
+            "pa_sum": text_panas["pa_sum"],
+            "na_sum": text_panas["na_sum"],
             "has_escalation": text_panas["has_escalation"],
             "eval_text": raw_text,
             "biomarkers": None,
-            "cross_attention": None,
-            "clinical_entities": entities
-        }
-        
-        # 5. Compute Section 8 Emotional Distress Score (EDS) Triage
-        triage_data = app.compute_eds_triage(fused_payload)
-        
-        # 6. Primary Emotional State Profile
+            "vad": None,
+        })
         primary_emo_tuple = triage_data["primary_emo"]
-        # Tuple format: (key, score_pct, label, color, metric_name, plain_action)
-        primary_emotion_obj = PrimaryEmotion(
-            key=primary_emo_tuple[0],
-            score_pct=primary_emo_tuple[1],
-            label=primary_emo_tuple[2],
-            color=primary_emo_tuple[3],
-            metric_name=primary_emo_tuple[4],
-            action_guidance=primary_emo_tuple[5]
-        )
-        
-        triage_obj = TriageResult(
-            eds=triage_data["eds"],
-            level=triage_data["level"],
-            category=triage_data["category"],
-            badge=triage_data["badge"],
-            color=triage_data["color"],
-            action=triage_data["action"],
-            has_escalation=text_panas["has_escalation"]
-        )
-        
-        # 7. Emotion-LLaMA Structured Causal Reasoning
-        # Extract individual structured clues
-        reasoning_html = app.build_emotion_llama_reasoning(
-            text=raw_text,
-            prosody=None,
-            scores=scores,
-            entities=entities,
-            eds=triage_data["eds"],
-            is_session=False
-        )
-        
-        # Build clean structured reasoning dictionary
-        causal_obj = CausalReasoning(
-            acoustic_evidence="Text analysis stream: Acoustic prosody is in conversational baseline or not provided.",
-            linguistic_evidence=f"Themes identified: {list(entities.keys()) if entities else 'Conversational dialogue'}.",
-            causal_attribution=primary_emo_tuple[5],
-            recommended_action=triage_data["action"]
-        )
-        
+
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        
         warnings: List[str] = []
-        if not self.has_neural:
-            warnings.append("Neural classifier operating in lightweight lexical projection mode.")
-            
+        if not ml_out.get("active_models"):
+            warnings.append("Transformer text encoder unavailable (lightweight mode); operating in lexical fallback mode.")
+
+        ml_payload = {
+            "primary_prediction": ml_out.get("primary_prediction"),
+            "models": ml_out.get("models"),
+            "active_models": ml_out.get("active_models"),
+            "unavailable_models": ml_out.get("unavailable_models"),
+            "text_backbone_id": ml_out.get("text_backbone_id"),
+        }
+
         return TextAnalysisResponse(
             request_id=request_id,
-            task="lexical_affect_and_clinical_triage",
+            task="english_lexical_affect_and_triage",
             model_version=self.version,
             transcription_meta={
-                "has_devanagari": has_devanagari,
-                "hinglish": hinglish_text,
+                "language": "en",
                 "input_char_count": len(raw_text),
-                "input_word_count": len(raw_text.split())
+                "input_word_count": len(raw_text.split()),
             },
-            panas20_scores=scores,
-            pa_sum=pa_sum,
-            na_sum=na_sum,
-            primary_emotion=primary_emotion_obj,
-            triage=triage_obj,
+            panas20_scores=text_panas["scores"],
+            pa_sum=text_panas["pa_sum"],
+            na_sum=text_panas["na_sum"],
+            primary_emotion=PrimaryEmotion(
+                key=primary_emo_tuple[0],
+                score_pct=primary_emo_tuple[1],
+                label=primary_emo_tuple[2],
+                color=primary_emo_tuple[3],
+                metric_name=primary_emo_tuple[4],
+                action_guidance=primary_emo_tuple[5],
+            ),
+            triage=TriageResult(
+                eds=triage_data["eds"],
+                level=triage_data["level"],
+                category=triage_data["category"],
+                badge=triage_data["badge"],
+                color=triage_data["color"],
+                action=triage_data["action"],
+                has_escalation=text_panas["has_escalation"],
+            ),
             clinical_entities=entities,
-            causal_reasoning=causal_obj,
+            causal_reasoning=CausalReasoning(
+                acoustic_evidence="Text-only analysis stream: audio prosody not provided.",
+                linguistic_evidence=f"Themes identified: {list(entities.keys()) if entities else 'Conversational dialogue'}.",
+                causal_attribution=primary_emo_tuple[5],
+                recommended_action=triage_data["action"],
+            ),
+            ml_fusion=ml_payload,
             processing_time_ms=elapsed_ms,
             warnings=warnings,
-            safety_disclaimer=settings.SAFETY_DISCLAIMER
+            safety_disclaimer=settings.SAFETY_DISCLAIMER,
         )
 
-# Global singleton instance loaded once at worker startup
+
 text_service = TextInferenceService()

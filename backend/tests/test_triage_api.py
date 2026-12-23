@@ -31,12 +31,12 @@ def test_session_triage_evaluation():
     payload = {
         "session_id": "TEST-SESS-001",
         "hospital": "Tata Memorial Hospital (TMH)",
-        "language": "Hindi",
+        "language": "English",
         "turns": [
             {
                 "turn_num": 1,
                 "speaker": "Patient",
-                "text": "Namaste doctor, mujhe kal se bohot ulti aur chhati me dard ho raha hai.",
+                "text": "Hello doctor, I have been experiencing severe nausea and chest pain since yesterday.",
                 "timestamp_start": 0.0,
                 "timestamp_end": 4.5,
                 "f0_std_hz": 18.2,

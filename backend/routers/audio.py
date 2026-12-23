@@ -6,6 +6,7 @@ Endpoint: POST /v1/analyze/audio
 import uuid
 from typing import Optional
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, status, Request
+from fastapi.responses import StreamingResponse
 from backend.schemas.audio_schemas import AudioAnalysisResponse
 from backend.services.audio_service import audio_service
 from backend.core.logging import logger
@@ -19,14 +20,14 @@ router = APIRouter(prefix="/v1/analyze", tags=["Audio Analysis & Triage"])
     summary="Analyze patient voice recording or consultation audio",
     description=(
         "Accepts multi-format audio (.wav, .mp3, .ogg, .flac, .m4a), normalizes to 16 kHz mono, "
-        "extracts Librosa acoustic biomarkers, audEERING continuous VAD, bilingual transcription, "
-        "and computes Mid-Level Cross-Attention word-prosody synchrony."
+        "extracts Librosa acoustic biomarkers, optional Wav2Vec2 continuous VAD, and Whisper English ASR, "
+        "and computes rule/PANAS-20 emotional distress triage."
     )
 )
 async def analyze_audio_endpoint(
     request: Request,
     file: UploadFile = File(..., description="Audio file in WAV, MP3, OGG, FLAC, or M4A format"),
-    language: Optional[str] = Form("auto", description="Spoken language code ('auto', 'hi', 'en')")
+    language: Optional[str] = Form("en", description="Spoken language code ('en')")
 ) -> AudioAnalysisResponse:
     request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
     
@@ -75,23 +76,23 @@ def list_consultation_scenarios():
 @router.post(
     "/consultation",
     status_code=status.HTTP_200_OK,
-    summary="Evaluate full consultation session (Audio file or Preset scenario)",
+    summary="Evaluate full consultation session with real-time turn-by-turn affective timeline",
     description=(
-        "Full conversation checkup: processes consultation audio or scenario, analyzes multi-turn "
-        "dialogue, extracts vocal tone changes, computes longitudinal mood trajectory, "
-        "identifies peak distress moments, and provides clinical counselor guidance plan."
+        "Segments uploaded audio (Whisper timestamps / energy VAD) into timestamped turns, "
+        "computes continuous pitch (F0) contour + spike markers, runs ALL loaded trained ML models "
+        "on every turn, and returns emotion highlights and a dual-track SVG timeline."
     )
 )
 async def analyze_consultation_endpoint(
     request: Request,
     file: Optional[UploadFile] = File(None, description="Recorded session audio file"),
     scenario: Optional[str] = Form(None, description="Preloaded scenario title"),
-    language: Optional[str] = Form("auto", description="Spoken language ('auto', 'hi', 'en')")
+    language: Optional[str] = Form("en", description="Spoken language ('en')")
 ):
     request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
     raw_bytes = None
     filename = None
-    
+
     if file and file.filename:
         try:
             raw_bytes = await file.read()
@@ -103,14 +104,13 @@ async def analyze_consultation_endpoint(
             )
 
     if not raw_bytes and not scenario:
-        # Default to benchmark scenario if neither provided
-        scenario = "Health Concern & Physical Exhaustion (Hindi / Hinglish)"
+        scenario = "Health Concern & Physical Exhaustion"
 
     try:
         result = audio_service.process_and_analyze_consultation(
             raw_bytes=raw_bytes,
             original_filename=filename,
-            preferred_lang=language or "auto",
+            preferred_lang=language or "en",
             sample_scenario=scenario,
             request_id=request_id
         )
@@ -124,4 +124,40 @@ async def analyze_consultation_endpoint(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"An error occurred while evaluating the consultation session: {e}"
         )
+
+
+@router.post(
+    "/consultation/stream",
+    status_code=status.HTTP_200_OK,
+    summary="Stream real-time turn-by-turn affective states (NDJSON)",
+    description=(
+        "Emits newline-delimited JSON events as each speech segment finishes: "
+        "`meta` (pitch contour & spike timestamps), `turn` (per-turn ML fusion + VAD + prosody + EDS), "
+        "and `summary` (highlights, dual-track SVG, counselor plan)."
+    ),
+)
+async def stream_consultation_endpoint(
+    request: Request,
+    file: Optional[UploadFile] = File(None),
+    scenario: Optional[str] = Form(None),
+    language: Optional[str] = Form("en"),
+):
+    request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
+    raw_bytes = None
+    filename = None
+    if file and file.filename:
+        raw_bytes = await file.read()
+        filename = file.filename
+    if not raw_bytes and not scenario:
+        scenario = "Health Concern & Physical Exhaustion"
+
+    return StreamingResponse(
+        audio_service.stream_consultation_ndjson(
+            raw_bytes=raw_bytes,
+            original_filename=filename,
+            sample_scenario=scenario,
+            request_id=request_id,
+        ),
+        media_type="application/x-ndjson",
+    )
 

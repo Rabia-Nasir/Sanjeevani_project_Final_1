@@ -13,26 +13,17 @@ venv/
 env/
 .venv/
 
-# IDE
+# IDE & OS
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Gradio
+# Gradio & temp/testing
 .gradio/
-
-# Environment & Secrets (NEVER COMMIT)
-.env
-*.pem
-*.key
-
-# Temporary & Testing
 scratch/
 scratch_audio_test/
 *.tmp
@@ -41,10 +32,38 @@ scratch_audio_test/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Large model / weights files (if any are saved locally)
+# Environment & Secrets (NEVER COMMIT)
+.env
+*.pem
+*.key
+
+# Raw datasets & downloaded HF corpora (too large / not needed to deploy)
+data/
+
+# Local model caches (bge-small 127 MB exceeds GitHub 100 MB limit; downloaded at Docker build/boot)
+models/
+*.safetensors
 *.bin
 *.pt
+!artifacts/gated_cross_attn.pt
+!artifacts_stage1/audio_encoder_cremad.pt
+!artifacts_stage1/audio_expert_meld_cremad.pt
+!artifacts_stage1/audio_expert_meld_scratch.pt
+!artifacts_stage1/text_expert_meld.pt
 *.pth
 *.onnx
 *.h5
 *.pkl
+
+# Private / internal PDF drafts
+book/internal files/
+
+# Runtime logs, test queue, feedback & private chapter staff rosters
+knowledge_base/escalation_queue.json
+knowledge_base/query_analytics.jsonl
+knowledge_base/rag_feedback.jsonl
+knowledge_base/affect_feedback.jsonl
+knowledge_base/counsellor_audit.log
+knowledge_base/counsellor_sent_replies.jsonl
+knowledge_base/session_counselor_plans.jsonl
+knowledge_base/sanjeevani_chapter_teams.json

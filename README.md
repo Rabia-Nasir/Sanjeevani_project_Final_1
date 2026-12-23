@@ -1,106 +1,60 @@
-# Sanjeevani AI — Clinical Affective Intelligence & CanSupport Platform
+# Sanjeevani AI — English Text + Audio Multimodal Affective Computing
 
-> **Universal Multimodal Emotion Recognition, Explainable Psycho-Oncology Reasoning, and Grounded CanSupport RAG System.**  
-> Developed for **Sanjeevani – Life Beyond Cancer** NGO and cancer psycho-oncology support.
-
----
-
-### 🇮🇳 The Great Indian AI Internship Challenge (Gnani.ai Submission)
-- 📄 **[Read the 1-Page Challenge Pitch Document](GNANI_CHALLENGE_PITCH.md)**
-- 🎙️ **Gnani Prisma v3.0 STT Integration:** [`gnani_prisma_stt.py`](gnani_prisma_stt.py) — Ultra low-latency multilingual speech recognition for Indian vernacular & Hinglish cancer patient audio.
+> **English-only Text + Audio (+ Biosignal-Ready) Emotion Recognition, Grounded CanSupport RAG, and FastAPI Clinical Triage Platform.**  
+> Gradio-free, leakage-free ML training/evaluation pipeline with two-stage `CREMA-D → MELD` audio transfer and residual cross-attention fusion.
 
 ---
 
-## 🚀 Quick Start (Run Locally in 2 Minutes)
+## Architecture Overview
 
-Anyone can clone and run this project immediately on their computer (Windows, macOS, or Linux). All AI models and acoustic feature extractors load automatically on launch.
-
-### Windows (1-Click)
-1. Clone the repository:
-   ```cmd
-   git clone https://github.com/Rabia-Nasir/Sanjeevani_project_Final_1.git
-   cd Sanjeevani_project_Final_1
-   ```
-2. Double-click **`run.bat`** (or in Command Prompt / PowerShell run `.\run.bat`).
-3. That's it! It automatically verifies dependencies, starts the platform, and opens the Patient Portal in your browser.
-
----
-
-### Mac / Linux (1-Click)
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Rabia-Nasir/Sanjeevani_project_Final_1.git
-   cd Sanjeevani_project_Final_1
-   ```
-2. Run the shell script:
-   ```bash
-   chmod +x run.sh
-   ./run.sh
-   ```
+- **`src/sanjeevani/`** — Core Python ML & Clinical Package
+  - `data/`: Dialogue/actor-disjoint splitting (`assert_disjoint_groups`) and PyTorch `MultimodalFeatureDataset`
+  - `features/`: Single-pass 16 kHz decoding, 38-dim acoustic prosody/spectral/MFCC extraction (`f0_cycle_jitter`, `rms_flux_proxy`, pitch, energy, ZCR), English Whisper ASR, `Wav2Vec2` VAD/embedding extraction, and English Transformer text encoder
+  - `models/`:
+    - `baselines.py`: `TextTfidfBaseline`, `AudioProsodyBaseline`, `UnimodalMLP`
+    - `fusion.py`: `EarlyConcatFusionNet`, `LateWeightedFusion`, `GatedCrossAttentionFusionNet`
+    - `two_stage.py`: `AudioExpertNet` (`CREMA-D` pretrained → `MELD`), `TextExpertNet`, and `ResidualGatedCrossAttentionNet` (ReZero residual gate + optional `bio_dim` slot for Phase 2 biosignals)
+  - `training/` & `evaluation/`: Class-weighted training, Macro-F1 early stopping, temperature scaling, AUROC, ECE, and confusion matrix plots
+  - `clinical/`: English-only grounded TF-IDF + deterministic emergency/crisis RAG, PANAS-20 / Section 8 EDS triage, SOAP notes, and thread-safe escalation queue
+- **`backend/`** — FastAPI REST API + PWA Portal (`frontend/patient_portal.html`)
+- **`scripts/`** — Reproducible dataset preparation, feature caching, two-stage training, manual testing, and API launcher
 
 ---
 
-### Manual Run (Any OS)
+## Reproducible English Text + Audio Pipeline (`CREMA-D` + `MELD`)
+
 ```bash
-# 1. Install dependencies
+# 1. Download & store MELD (dialogue-disjoint) and CREMA-D (speaker-disjoint) locally
+python -u scripts/prepare_meld.py --out-dir data/meld
+python -u scripts/prepare_cremad.py --out-dir data/cremad
+
+# 2. Extract and cache features (use --skip-neural-audio for fast CPU runs)
+python -u scripts/extract_features.py --data-dir data/meld --skip-neural-audio
+python -u scripts/extract_features.py --data-dir data/cremad --skip-neural-text --skip-neural-audio
+
+# 3. Stage-1 separate experts (CREMA-D audio pretraining -> MELD) + Stage-2 residual fusion
+python -u scripts/train_two_stage.py --meld-dir data/meld --cremad-dir data/cremad --out-dir artifacts_v2
+
+# 4. Manual interactive test on any English text / audio file
+python scripts/predict_manual.py
+```
+
+---
+
+## Quick Start (FastAPI + Portal)
+
+```bash
 pip install -r requirements.txt
-
-# 2. Launch the unified platform (FastAPI on :8000 + Gradio on :7860)
-python run_sanjeevani_platform.py
+python scripts/run_api.py
 ```
 
----
+- **Patient Portal:** `http://localhost:8000/portal`
+- **API Docs:** `http://localhost:8000/docs`
+- **Health Probe:** `http://localhost:8000/health`
 
-## 🌐 Accessing the Applications
+## Running Tests
 
-Once launched, two interfaces are active simultaneously:
-
-| Application | URL | Description |
-| :--- | :--- | :--- |
-| **Patient & Counselor Portal** | **[http://localhost:8000/portal](http://localhost:8000/portal)** | Modern responsive portal with Live Mic Recording, File Upload, Affective Biomarkers & Triage |
-| **Mentor Evaluation Dashboard** | **[http://localhost:7860](http://localhost:7860)** | 6-Tab mentor evaluation interface (Full Conversation Checkup, Chatbot RAG, SOAP, Queue) |
-| **Interactive API Documentation** | **[http://localhost:8000/docs](http://localhost:8000/docs)** | Swagger OpenAPI documentation for all REST endpoints |
-
----
-
-## 🧠 Multimodal Architecture Highlights
-
-- **Continuous Multimodal Fusion**: Calibrated audio acoustic prosody (pitch, jitter, RMS energy, ZCR) fused with neural semantic distress embeddings:
-  $$\text{EDS} = \text{clamp}(0.55 \cdot S_{\text{semantic}} + 0.45 \cdot S_{\text{acoustic}}, 1.0, 99.0)$$
-- **Acoustic Biomarkers**: Sub-band spectral energy, tremor detection, voice shaking, and speech tempo analysis.
-- **Explainable Psycho-Oncology**: Grounded PANAS-20 affective scale with automated SOAP clinical progress notes.
-- **CanSupport RAG Engine**: Grounded retrieval from authentic Sanjeevani handbooks, 14 wellness programs, and regional hospital chapters.
-- **Counselor Escalation Queue**: Thread-safe case escalation with non-diagnostic clinical triage prioritization.
-
----
-
-## 🧪 Running Automated Tests
-
-Run the full automated test suite (30 unit & integration tests) covering all endpoints, audio processing, and triage logic:
 ```bash
-pytest backend/tests/ -v
-```
-
----
-
-## 📁 Repository Structure
-
-```text
-├── backend/                  # Production FastAPI REST Engine
-│   ├── core/                 # Settings, CORS, logging, security
-│   ├── routers/              # Audio, Text, RAG, Triage, Health endpoints
-│   ├── schemas/              # Pydantic v2 validation contracts
-│   ├── services/             # Audio, text, RAG, and escalation services
-│   └── tests/                # 30+ automated tests (100% pass)
-├── knowledge_base/           # Sanjeevani authentic JSON & vector documents
-├── python code/              # 6-Tab Gradio Dashboard & Benchmark samples
-│   ├── Sanjeevani_PANAS20_V2_App.py
-│   ├── benchmark_audio_samples/
-│   └── static/               # PWA assets & benchmark audio files
-├── patient portal.html       # Standalone accessible patient web app
-├── run_sanjeevani_platform.py # Unified dual-server orchestrator
-├── run.bat                   # 1-click Windows launcher
-├── run.sh                    # 1-click Mac/Linux launcher
-├── Dockerfile                # Production multi-stage Docker container
-└── requirements.txt          # Production dependencies
+pytest tests/test_ml_pipeline.py -v
+python test_rag.py
 ```

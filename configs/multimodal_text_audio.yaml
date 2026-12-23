@@ -1,0 +1,24 @@
+seed: 42
+sample_rate: 16000
+max_audio_duration_sec: 30.0
+
+models:
+  text_backbone: "j-hartmann/emotion-english-distilroberta-base"
+  audio_backbone: "audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim"
+  asr_backbone: "openai/whisper-base"
+
+fusion:
+  d_model: 128
+  num_heads: 4
+  dropout: 0.25
+  modality_dropout: 0.10
+  biosignal_dim: 0  # Set > 0 in Phase 2 when WESAD / CASE biosignal streams are attached
+
+training:
+  batch_size: 32
+  epochs: 30
+  patience: 6
+  lr: 0.0003
+  weight_decay: 0.0001
+  class_weighted_loss: true
+  calibrate_temperature: true
