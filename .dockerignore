@@ -1,53 +1,67 @@
-# Version Control & IDE
-.git
-.gitignore
-.agents
-.gemini
-.vscode
-.idea
+# Strictly minimal Docker build context (required runtime files only)
+*
 
-# Python Artifacts & Virtual Environments
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-.venv/
-env/
-venv/
-ENV/
-build/
-dist/
-*.egg-info/
-.egg
-
-# Raw datasets & local caches (models fetched at Docker build time)
-data/
-models/
-notebooks/
-tests/
+# Allow only exact runtime files/folders
+!requirements.txt
+!pyproject.toml
+!configs/
+!configs/**
+!src/
+!src/**
+!backend/
+!backend/**
 backend/tests/
+backend/tests/**
+!frontend/
+!frontend/**
+!scripts/
+!scripts/run_api.py
+scripts/*.py
+!scripts/run_api.py
 
-# Private drafts & runtime logs
+# Required PDFs (exclude private internal drafts)
+!book/
+!book/*.pdf
 book/internal files/
-knowledge_base/escalation_queue.json
-knowledge_base/query_analytics.jsonl
-knowledge_base/rag_feedback.jsonl
-knowledge_base/affect_feedback.jsonl
-knowledge_base/counsellor_audit.log
-knowledge_base/counsellor_sent_replies.jsonl
-knowledge_base/session_counselor_plans.jsonl
-knowledge_base/sanjeevani_chapter_teams.json
+book/internal files/**
 
-# Temp & Sensitive Credentials
-.gradio/
-.pytest_cache/
-scratch/
-scratch_audio_test/
-*.tmp
-*.log
+# Required knowledge_base corpus files only (no runtime logs, test queue, or staff roster)
+!knowledge_base/
+!knowledge_base/book_chunks.jsonl
+!knowledge_base/book_index_meta.json
+!knowledge_base/book_vectors.npy
+!knowledge_base/sanjeevani_kb.json
+!knowledge_base/sanjeevani_partner_hospitals.json
+!knowledge_base/sanjeevani_chapters.jsonl
+!knowledge_base/sanjeevani_website_pages.jsonl
+!knowledge_base/hospital_ops_demo.json
+!knowledge_base/longitudinal_history.json
+
+# Required runtime calibration params + live neural checkpoints + Benchmarks tab assets
+!artifacts_rag/
+!artifacts_rag/calibrated_escalation_params.json
+!artifacts/
+!artifacts/gated_cross_attn.pt
+!artifacts/eval_summary.json
+!artifacts/cm_gated_cross_attention.png
+!artifacts_stage1/
+!artifacts_stage1/audio_encoder_cremad.pt
+!artifacts_stage1/audio_expert_meld_cremad.pt
+!artifacts_stage1/audio_expert_meld_scratch.pt
+!artifacts_stage1/text_expert_meld.pt
+!artifacts_stage1/stage1_summary.json
+!artifacts_stage1/cm_cremad_audio.png
+!artifacts_stage1/cm_meld_audio_cremad.png
+!artifacts_stage1/cm_meld_text_only.png
+!artifacts_colab/
+!artifacts_colab/eval_summary.json
+!artifacts_colab/plots/
+!artifacts_colab/plots/*.png
+
+# Always exclude caches, secrets, temp files
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
 .env
 *.pem
 *.key
-sanjeevani_aud_*
-temp_*
