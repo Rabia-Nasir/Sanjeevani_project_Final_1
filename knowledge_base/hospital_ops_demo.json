@@ -1,0 +1,122 @@
+{
+  "data_notice": "DEMO/SCHEMA RECORDS ONLY — Replace with read-only queries to the live Sanjeevani platform database/API for real-time patient registration counts and intake status.",
+  "hospitals": [
+    {
+      "hospital_id": "HOSP-01",
+      "name": "Tata Memorial Hospital (TMH)",
+      "aliases": ["tmh", "tata memorial", "tata", "mumbai"],
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Blood / Leukemia", "GI / Colorectal", "Pediatric", "Prostate", "Gynecological"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-02",
+      "name": "ACTREC - Advanced Centre for Treatment, Research and Education in Cancer",
+      "aliases": ["actrec", "kharghar", "navi mumbai"],
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Blood / Leukemia", "Solid Tumors", "Research Trials"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-03",
+      "name": "Delhi State Cancer Institute (DSCI)",
+      "aliases": ["dsci", "delhi state", "delhi", "ncr"],
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Head & Neck", "GI / Colorectal", "Blood / Leukemia"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-04",
+      "name": "Gujarat Cancer & Research Institute (GCRI)",
+      "aliases": ["gcri", "gujarat cancer", "ahmedabad"],
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Blood / Leukemia", "Pediatric", "Head & Neck"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-05",
+      "name": "Sawai Man Singh (SMS) Hospital",
+      "aliases": ["sms", "sawai man singh", "jaipur", "rajasthan"],
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Head & Neck", "GI / Colorectal", "Blood / Leukemia"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-06",
+      "name": "Chittaranjan National Cancer Institute (CNCI)",
+      "aliases": ["cnci", "chittaranjan", "kolkata", "west bengal"],
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Blood / Leukemia", "Gynecological"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-07",
+      "name": "Dr. B. Borooah Cancer Institute (BBCI)",
+      "aliases": ["bbci", "borooah", "guwahati", "assam"],
+      "city": "Guwahati",
+      "state": "Assam",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Head & Neck", "GI / Colorectal"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-08",
+      "name": "Mahamana Pandit Madan Mohan Malviya Cancer Centre (MPMMCC / Tata Trusts)",
+      "aliases": ["mpmmcc", "malviya", "varanasi", "banaras", "up", "uttar pradesh"],
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Head & Neck", "GI / Colorectal", "Pediatric"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    },
+    {
+      "hospital_id": "HOSP-09",
+      "name": "Kidwai Memorial Institute of Oncology",
+      "aliases": ["kidwai", "bengaluru", "bangalore", "karnataka"],
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "is_accepting_new_patients": true,
+      "intake_status": "OPEN",
+      "accepted_cancer_types": ["Breast", "Oral", "Cervical", "Lung", "Blood / Leukemia", "Pediatric", "Prostate"],
+      "registered_patients_demo": null,
+      "active_this_month_demo": null,
+      "status_note": "Live registration DB not connected yet — demo schema slot ready."
+    }
+  ]
+}

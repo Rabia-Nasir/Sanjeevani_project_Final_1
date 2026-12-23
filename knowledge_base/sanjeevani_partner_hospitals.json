@@ -1,0 +1,754 @@
+{
+  "notice": "Public directory extracted from sanjeevani-lifebeyondcancer.com/chapters. No staff/counsellor names or live registration counts are exposed here. Please call +91 8691000800 (Mon–Sat, 9 AM–6 PM) to confirm current desk timings and availability.",
+  "head_office": "306, Gold Mohur, 3rd Floor, 174, Princess Street, Mumbai, Maharashtra 400002",
+  "helplines": [
+    "+91 8691000800",
+    "+91 8691000801",
+    "+91 8691000802"
+  ],
+  "hours": "Mon–Sat, 9 AM–6 PM (Sunday Closed)",
+  "total_cities": 20,
+  "total_hospitals": 26,
+  "cities": [
+    {
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "hospital_count": 1,
+      "hospitals": [
+        "Gujarat Cancer and Research Institute (GCRI)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/ahmedabad"
+    },
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "hospital_count": 1,
+      "hospitals": [
+        "Kidwai Memorial Institute of Oncology (KMIO)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/bengaluru"
+    },
+    {
+      "city": "Bikaner",
+      "state": "Rajasthan",
+      "hospital_count": 1,
+      "hospitals": [
+        "Acharya Tulsi Cancer Treatment & Research Centre (ATCTRC)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Toy Bank",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/bikaner"
+    },
+    {
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "hospital_count": 1,
+      "hospitals": [
+        "Post Graduate Institute of Medical Education and Research (PGIMER)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/chandigarh"
+    },
+    {
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "hospital_count": 4,
+      "hospitals": [
+        "Delhi State Cancer Institute (DSCI)",
+        "Rajiv Gandhi Cancer Institute",
+        "All India Institute of Medical Sciences (AIIMS Delhi)",
+        "Northern Railway Central Hospital"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/delhi"
+    },
+    {
+      "city": "Goa",
+      "state": "Goa",
+      "hospital_count": 1,
+      "hospitals": [
+        "Goa Medical College"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "CanVaarta",
+        "CanUtsav"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/goa"
+    },
+    {
+      "city": "Goraj",
+      "state": "Gujarat",
+      "hospital_count": 1,
+      "hospitals": [
+        "Kailash Cancer Hospital and Research Center"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/goraj"
+    },
+    {
+      "city": "Guwahati",
+      "state": "Assam",
+      "hospital_count": 1,
+      "hospitals": [
+        "Dr. B. Borooah Cancer Institute (BBCI)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Toy Bank",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/guwahati"
+    },
+    {
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "hospital_count": 1,
+      "hospitals": [
+        "Sawai Man Singh Medical College & Hospital (SMSMCH)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/jaipur"
+    },
+    {
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "hospital_count": 1,
+      "hospitals": [
+        "Chittaranjan National Cancer Institute (CNCI)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/kolkata"
+    },
+    {
+      "city": "Manipal",
+      "state": "Karnataka",
+      "hospital_count": 1,
+      "hospitals": [
+        "Kasturba Medical College"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/manipal"
+    },
+    {
+      "city": "Mullanpur",
+      "state": "Punjab",
+      "hospital_count": 1,
+      "hospitals": [
+        "Homi Bhabha Cancer Hospital and Research Centre (TMC)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/mullanpur"
+    },
+    {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "hospital_count": 2,
+      "hospitals": [
+        "Tata Memorial Hospital (TMH)",
+        "ACTREC (Advanced Centre for Treatment, Research and Education in Cancer)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "CanVaarta",
+        "CanUtsav",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/mumbai"
+    },
+    {
+      "city": "Rishikesh",
+      "state": "Uttarakhand",
+      "hospital_count": 1,
+      "hospitals": [
+        "All India Institute of Medical Sciences (AIIMS Rishikesh)"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/rishikesh"
+    },
+    {
+      "city": "Sangrur",
+      "state": "Punjab",
+      "hospital_count": 1,
+      "hospitals": [
+        "Homi Bhabha Cancer Hospital"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/sangrur"
+    },
+    {
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "hospital_count": 1,
+      "hospitals": [
+        "Indira Gandhi Medical College & Hospital"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/shimla"
+    },
+    {
+      "city": "Silchar",
+      "state": "Assam",
+      "hospital_count": 1,
+      "hospitals": [
+        "Cachar Cancer Hospital and Research Institute"
+      ],
+      "active_programs": [
+        "CanSahyogi"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/silchar"
+    },
+    {
+      "city": "Surat",
+      "state": "Gujarat",
+      "hospital_count": 2,
+      "hospitals": [
+        "Shri Devrajbhai Bavabhai Tejani Cancer Institute (SDBTCI)",
+        "Bharat Cancer Hospital"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/surat"
+    },
+    {
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "hospital_count": 2,
+      "hospitals": [
+        "Mahamana Pandit Madan Mohan Malviya Cancer Centre (MPMMCC)",
+        "Homi Bhabha Cancer Hospital"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/varanasi"
+    },
+    {
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "hospital_count": 1,
+      "hospitals": [
+        "Homi Bhabha Cancer Hospital and Research Centre"
+      ],
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/visakhapatnam"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "PHOSP-01",
+      "name": "Gujarat Cancer and Research Institute (GCRI)",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/ahmedabad"
+    },
+    {
+      "id": "PHOSP-02",
+      "name": "Kidwai Memorial Institute of Oncology (KMIO)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/bengaluru"
+    },
+    {
+      "id": "PHOSP-03",
+      "name": "Acharya Tulsi Cancer Treatment & Research Centre (ATCTRC)",
+      "city": "Bikaner",
+      "state": "Rajasthan",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Toy Bank",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/bikaner"
+    },
+    {
+      "id": "PHOSP-04",
+      "name": "Post Graduate Institute of Medical Education and Research (PGIMER)",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/chandigarh"
+    },
+    {
+      "id": "PHOSP-05",
+      "name": "Delhi State Cancer Institute (DSCI)",
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/delhi"
+    },
+    {
+      "id": "PHOSP-06",
+      "name": "Rajiv Gandhi Cancer Institute",
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/delhi"
+    },
+    {
+      "id": "PHOSP-07",
+      "name": "All India Institute of Medical Sciences (AIIMS Delhi)",
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/delhi"
+    },
+    {
+      "id": "PHOSP-08",
+      "name": "Northern Railway Central Hospital",
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/delhi"
+    },
+    {
+      "id": "PHOSP-09",
+      "name": "Goa Medical College",
+      "city": "Goa",
+      "state": "Goa",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "CanVaarta",
+        "CanUtsav"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/goa"
+    },
+    {
+      "id": "PHOSP-10",
+      "name": "Kailash Cancer Hospital and Research Center",
+      "city": "Goraj",
+      "state": "Gujarat",
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/goraj"
+    },
+    {
+      "id": "PHOSP-11",
+      "name": "Dr. B. Borooah Cancer Institute (BBCI)",
+      "city": "Guwahati",
+      "state": "Assam",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Toy Bank",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/guwahati"
+    },
+    {
+      "id": "PHOSP-12",
+      "name": "Sawai Man Singh Medical College & Hospital (SMSMCH)",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori",
+        "Clothes Bank"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/jaipur"
+    },
+    {
+      "id": "PHOSP-13",
+      "name": "Chittaranjan National Cancer Institute (CNCI)",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/kolkata"
+    },
+    {
+      "id": "PHOSP-14",
+      "name": "Kasturba Medical College",
+      "city": "Manipal",
+      "state": "Karnataka",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/manipal"
+    },
+    {
+      "id": "PHOSP-15",
+      "name": "Homi Bhabha Cancer Hospital and Research Centre (TMC)",
+      "city": "Mullanpur",
+      "state": "Punjab",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/mullanpur"
+    },
+    {
+      "id": "PHOSP-16",
+      "name": "Tata Memorial Hospital (TMH)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "CanVaarta",
+        "CanUtsav",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/mumbai"
+    },
+    {
+      "id": "PHOSP-17",
+      "name": "ACTREC (Advanced Centre for Treatment, Research and Education in Cancer)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "CanVaarta",
+        "CanUtsav",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/mumbai"
+    },
+    {
+      "id": "PHOSP-18",
+      "name": "All India Institute of Medical Sciences (AIIMS Rishikesh)",
+      "city": "Rishikesh",
+      "state": "Uttarakhand",
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/rishikesh"
+    },
+    {
+      "id": "PHOSP-19",
+      "name": "Homi Bhabha Cancer Hospital",
+      "city": "Sangrur",
+      "state": "Punjab",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/sangrur"
+    },
+    {
+      "id": "PHOSP-20",
+      "name": "Indira Gandhi Medical College & Hospital",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/shimla"
+    },
+    {
+      "id": "PHOSP-21",
+      "name": "Cachar Cancer Hospital and Research Institute",
+      "city": "Silchar",
+      "state": "Assam",
+      "active_programs": [
+        "CanSahyogi"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/silchar"
+    },
+    {
+      "id": "PHOSP-22",
+      "name": "Shri Devrajbhai Bavabhai Tejani Cancer Institute (SDBTCI)",
+      "city": "Surat",
+      "state": "Gujarat",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/surat"
+    },
+    {
+      "id": "PHOSP-23",
+      "name": "Bharat Cancer Hospital",
+      "city": "Surat",
+      "state": "Gujarat",
+      "active_programs": [
+        "CanSahyogi",
+        "CanSaarthi",
+        "CanAhaar",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/surat"
+    },
+    {
+      "id": "PHOSP-24",
+      "name": "Mahamana Pandit Madan Mohan Malviya Cancer Centre (MPMMCC)",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/varanasi"
+    },
+    {
+      "id": "PHOSP-25",
+      "name": "Homi Bhabha Cancer Hospital",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "active_programs": [
+        "CanSahyogi",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/varanasi"
+    },
+    {
+      "id": "PHOSP-26",
+      "name": "Homi Bhabha Cancer Hospital and Research Centre",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "active_programs": [
+        "CanSahyogi",
+        "CanChetna",
+        "Satori"
+      ],
+      "helpline": "+91 8691000800",
+      "hours": "Mon–Sat, 9 AM–6 PM",
+      "source_url": "https://www.sanjeevani-lifebeyondcancer.com/chapter/visakhapatnam"
+    }
+  ]
+}
