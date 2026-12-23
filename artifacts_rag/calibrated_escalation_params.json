@@ -1,0 +1,13 @@
+{
+  "w_distress": 4.0421,
+  "w_uncertainty_interaction": 2.1675,
+  "w_retrieval_gap": 1.4358,
+  "bias": -0.606,
+  "threshold_review": 0.37,
+  "threshold_urgent": 0.7,
+  "params_source": "logistic_pilot_calibrated",
+  "dataset": "escalation_eval_template.csv",
+  "n_calibration": 24,
+  "n_test": 24,
+  "cost_ratio_fn_to_fp": "10:1"
+}
